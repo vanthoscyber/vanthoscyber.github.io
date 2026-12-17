@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Laboratorio VANTHOS CYBER</title>
+<meta name="claude:search" content="Laboratorio de la novela VANTHOS CYBER. Prácticas de ciberseguridad por capítulos: el lector escribe órdenes reales en una terminal simulada dentro de la página y avanza con pasos, pistas y preguntas. Portada con una foto y la lista de capítulos. Curso, juego o tutorial de línea de órdenes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<a class="salta" href="#principal">Saltar al contenido</a>
+<nav class="w" aria-label="Principal"><a id="marca" href="#inicio">VANTHOS CYBER</a><a href="#guia">Cómo funciona</a></nav>
+<div id="principal">
+<section id="v-inicio"><div class="hero"><img src="fotos/portada.jpg" alt="Un medidor de consumo enchufado en una mesa de trabajo" width="1400" height="933"><div class="w"><h1>El laboratorio de la novela</h1><p>Las órdenes que escribe el protagonista funcionan. Aquí puedes escribirlas tú, con los mismos archivos, y sacar tus propias conclusiones.</p><a class="bot" id="sigue" href="#cap01">Empezar por el capítulo 1</a></div></div>
+<div class="w"><h2>Una práctica por capítulo</h2><p>Léete primero el capítulo: cada práctica cuenta cosas que pasan en él. No necesitas saber nada de ordenadores para empezar.</p><div id="lista"></div><p class="nota">Las demás prácticas llegarán más adelante. Las del final de la novela estarán aparte, para que nadie se lo encuentre por accidente.</p></div></section>
+<section id="v-guia" class="w" hidden><h1>Cómo funciona</h1>
+<h2>No puedes romper nada</h2><p>La pantalla negra imita a una terminal de Linux y vive dentro de esta página. Solo conoce los archivos de la novela. No se conecta a ningún otro ordenador ni toca los tuyos.</p>
+<h2>Equivócate tranquilamente</h2><p>Si una orden está mal escrita, la pantalla te dirá qué no ha entendido. Puedes pedir pistas. La última te enseña la orden completa.</p>
+<h2>Atajos</h2><ul><li>La flecha hacia arriba recupera lo último que escribiste.</li><li>El tabulador termina los nombres largos.</li><li>Escribe <code>ayuda</code> para ver todas las órdenes, o <code>ayuda grep</code> para saber más de una.</li></ul>
+<h2>Si ya tienes experiencia</h2><p>Los archivos de cada capítulo son texto corriente. Están en la carpeta <code>archivos</code> del repositorio de GitHub, para que puedas repetirlo todo en tu propio Linux con las herramientas completas.</p>
+<h2>Úsalo bien</h2><p>Lo que se aprende aquí sirve para entender y para protegerse. Usarlo en equipos o cuentas de otras personas sin su permiso es un delito, aunque solo sea por curiosidad.</p>
+<h2>Tus datos</h2><p>No hay registro ni cookies. Lo que llevas hecho se guarda solo en este navegador.</p></section>
+<section id="v-cap" class="w" hidden><div id="cab"><div><p id="cuando"></p><h1 id="tit"></h1><p id="intro"></p></div><img id="foto" alt="" width="1000" height="667"></div>
+<div id="taller"><ol id="pasos"></ol>
+<div id="term" role="region" aria-label="Terminal de prácticas"><div id="barra"><span id="dir"></span><button id="limpia" type="button">Limpiar</button></div><pre id="sal" role="log" aria-live="polite" tabindex="0"></pre>
+<form id="f"><label for="linea">$</label><input id="linea" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Escribe una orden" placeholder="escribe aquí"><button>Enviar</button></form></div></div></section>
+</div>
+<footer><div class="w"><p>VANTHOS CYBER. El servidor que no debía despertar. Una novela de J. S. Méndez.</p><p>Todo el material es ficticio. Las personas, las organizaciones, las direcciones y los registros son inventados.</p></div></footer>
+<script>var CAP={}</script>
+<script src="awk.js"></script><script src="terminal.js"></script><script src="app.js"></script>
+</body></html>

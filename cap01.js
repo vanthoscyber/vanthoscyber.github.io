@@ -1,0 +1,12 @@
+CAP.cap01={
+ titulo:'Tu primer día',cuando:'Hazla al terminar el capítulo 1.',
+ intro:'Acabas de sentarte en tu sitio. La silla se hunde y hay una pantalla negra con un cursor. Antes de abrir nada, averigua quién eres, dónde estás y qué hay a tu alrededor.',
+ pasos:[
+ {t:'¿Quién eres?',x:'Las órdenes se escriben en la pantalla negra. Después pulsa Enviar, o la tecla Intro. La primera es una pregunta en inglés, todo junto: «who am I», ¿quién soy?',p:['Escríbelo en minúsculas y sin espacios.'],c:'whoami',v:(c,o)=>/^\s*whoami\s*$/.test(c)&&o,ok:'Eres «agente». Es el nombre de tu usuario en esta máquina.'},
+ {t:'¿Dónde estás?',x:'Una terminal siempre está dentro de una carpeta. Pregúntale en cuál. Son las siglas de «print working directory»: escribe la carpeta de trabajo.',p:['Son tres letras: p, w y d.'],c:'pwd',v:(c,o)=>/^\s*pwd\s*$/.test(c)&&o,ok:'Es como leer el rótulo de la puerta antes de entrar.'},
+ {t:'¿Qué hay a tu alrededor?',x:'Pide la lista de archivos con todos los detalles: permisos, dueño, tamaño y fecha.',p:['La orden es ls. Viene de «list».','Añádele las opciones -lah, separadas con un espacio: l de detalles, a de todo y h de tamaños fáciles de leer.'],c:'ls -lah',v:(c,o)=>/^-rw.*bienvenida\.txt/m.test(o),ok:'Hay un solo archivo. Ya sabes cuánto ocupa y quién puede leerlo, y todavía no lo has abierto.'},
+ {t:'Ahora sí, ábrelo',x:'Casi todo el mundo empieza por aquí. Tú ya sabes en qué máquina estás.',p:['La orden es cat, un espacio y el nombre del archivo.'],c:'cat bienvenida.txt',v:(c,o)=>/agente VC-/.test(o),ok:'Es tu acreditación.'},
+ {t:'¿Cuál es tu número de agente?',x:'Cópialo tal como está en el archivo.',r:{ph:'VC-…',et:'Número de agente',val:s=>/^(vc)?[- ]?209074$/i.test(s)||'Ese no es. Está en la primera línea del archivo, después de la palabra «agente».'},ok:'Correcto. Ese número eres tú durante toda la novela.'},
+ {t:'¿Qué te ha demostrado whoami?',x:'Te ha contestado «agente». ¿Qué sabes con eso?',q:[['Que puedes verlo todo','No. El nombre no dice qué permisos tienes. Eso hay que comprobarlo aparte.'],['Qué persona está sentada delante','Tampoco. Si alguien se sienta en tu silla, la máquina contestará lo mismo.'],['Con qué usuario trabajas aquí','',1]],ok:'Con qué usuario trabajas, y nada más. Un nombre no es una persona.'}],
+ vida:'Cuando te levantes de un ordenador, bloquéalo. Si no, todo lo que haga quien venga después llevará tu nombre.',
+ fs:{"cap01/bienvenida.txt": "VANTHOS CYBER / agente VC-209074\nAlcance: consulta de evidencias asignadas.\n"}};
