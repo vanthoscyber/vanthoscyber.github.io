@@ -1,6 +1,6 @@
 {
 const $=q=>document.querySelector(q),sal=$('#sal'),linea=$('#linea');
-const LISTA=[['cap01',1,'Tu primer día','Quién eres, dónde estás y qué hay a tu alrededor',6],['cap02',2,'¿A qué hora llegó el correo?','Leer los sellos de un mensaje',5],['cap03',3,'Los kilos que sobran','Sumar una tabla y no sacar conclusiones',5],['cap04',4,'Los minutos que faltaban','Buscar lo que no está en un registro',7],['cap05',5,'Dos copias del mismo papel','Huellas y diferencias entre documentos',7]];
+const LISTA=[['cap01',1,'Tu primer día','Quién eres, dónde estás y qué hay a tu alrededor',6],['cap02',2,'¿A qué hora llegó el correo?','Leer los sellos de un mensaje',5],['cap03',3,'Los kilos que sobran','Sumar una tabla y no sacar conclusiones',5],['cap04',4,'Los minutos que faltaban','Buscar lo que no está en un registro',7],['cap05',5,'Dos copias del mismo papel','Huellas y diferencias entre documentos',7],['cap06',6,"Cuatro folios con índice","Leer lo que falta en un papel",5],['cap07',7,"Una bata no es una persona","Qué demuestra un nombre en una lista",8],['cap08',8,"La fecha que faltaba","Preguntar a una foto cuándo nació",7],['cap09',9,"¿Cuál respira?","Un testigo que no sabe mentir",9],['cap10',10,"Un corazón grabado","Paquetes, un barco y dos casillas vacías",9]];
 window.hora=s=>{const m=s.trim().match(/^(\d{1,2})[:.h ](\d{2})(?:[:.]\d{2})?( ?h)?$/i);return m?+m[1]+':'+m[2]:''};
 let G={},id=null,C=null,T=null,E=null,h=null;
 const LL='vanthos-laboratorio';try{G=JSON.parse(localStorage.getItem(LL))||{}}catch{}
@@ -23,9 +23,9 @@ function pinta(foco){const ol=$('#pasos'),P=C.pasos;ol.replaceChildren();
  if(foco)ol.querySelector('.act')?.scrollIntoView({block:'nearest'})}
 const avanza=()=>{E.n++;E.pi=0;guarda();pinta(1)};
 const pon=(k,x)=>sal.append(el('span',k,x)),saluda=()=>pon('n','Escribe ayuda si te pierdes.\n');
-function corre(s,solo){const r=T.ejecuta(s);if(r.limpia)sal.replaceChildren();else{pon('o','$ '+s+'\n');pon(r.err?'e':'',r.err?r.err+'\n':r.out)}$('#dir').textContent=T.dir();sal.scrollTop=sal.scrollHeight;if(solo)return;E.c.push(s);E.c=E.c.slice(-60);
+function corre(s,solo){const r=T.ejecuta(s);if(r.limpia)sal.replaceChildren();else{pon('o','$ '+s+'\n');pon(r.err?'e':'',r.err?r.err+'\n':r.out&&!r.out.endsWith('\n')?r.out+'\n':r.out)}$('#dir').textContent=T.dir();sal.scrollTop=sal.scrollHeight;if(solo)return;E.c.push(s);E.c=E.c.slice(-60);
  const p=C.pasos[E.n];if(!r.err&&p?.v?.(s.trim(),r.out||''))avanza();else guarda()}
-function arranca(){T=crearTerminal(C.fs,{carpeta:id});sal.replaceChildren();linea.value='';h=null;saluda();$('#dir').textContent=T.dir();E.c.forEach(s=>corre(s,1));pinta()}
+function arranca(){T=crearTerminal(C.fs,{carpeta:id,fecha:C.fecha});sal.replaceChildren();linea.value='';h=null;saluda();$('#dir').textContent=T.dir();E.c.forEach(s=>corre(s,1));pinta()}
 $('#f').onsubmit=e=>{e.preventDefault();const s=linea.value.trim();linea.value='';h=null;if(s&&C)corre(s)};
 $('#limpia').onclick=()=>{sal.replaceChildren();linea.focus()};
 linea.onkeydown=e=>{const n=E.c.length;if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();h=Math.max(0,Math.min(n,(h??n)+(e.key==='ArrowUp'?-1:1)));linea.value=E.c[h]??''}

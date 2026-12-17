@@ -10,9 +10,9 @@ Las órdenes se escriben en una terminal simulada dentro de la página. No se in
 
 ## En tu propio Linux
 
-Los archivos de cada capítulo están en `archivos_practicas.zip`. Descárgalo y descomprímelo. Entra en la carpeta del capítulo y sigue los mismos pasos. La del capítulo 5 usa también `archivos_practicas/m04`.
+Los archivos de cada capítulo están en `archivos_practicas.zip`. Descárgalo y descomprímelo. Entra en la carpeta del capítulo y sigue los mismos pasos. Las de los capítulos 5 y 7 usan también `archivos_practicas/m04`.
 
-Órdenes necesarias por ahora: `awk`, `cat`, `cut`, `date` (GNU), `diff`, `find`, `grep`, `head`, `ls`, `sha256sum`, `sort`, `tail`, `uniq`, `wc`.
+Órdenes necesarias por ahora: `awk`, `base64`, `cat`, `cmp`, `cut`, `date` (GNU), `diff`, `find`, `grep`, `head`, `ls`, `sha256sum`, `sort`, `tail`, `uniq`, `wc`. En los capítulos 8 y 10, además, `exiftool`, `tshark` y `jq`, que se instalan aparte. En los capítulos 8 y 10, además, `exiftool`, `tshark` y `jq`, que se instalan aparte.
 
 ## Uso responsable
 
