@@ -32,3 +32,4 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-h
 footer{border-top:1px solid var(--lin);color:var(--mut);padding-block:24px 32px}
 @media(max-width:860px){#cab{grid-template-columns:minmax(0,1fr);gap:16px}#foto{aspect-ratio:2/1}#cab>img{order:-1}#taller{grid-template-columns:minmax(0,1fr)}#term{position:static;order:-1}#sal{height:290px}#pasos>li.act{order:-1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.vista{display:block;width:100%;height:auto;border-radius:6px;margin-block:10px}
