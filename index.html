@@ -7,7 +7,7 @@
 <nav class="w" aria-label="Principal"><a id="marca" href="#inicio">VANTHOS CYBER</a><a href="#guia">Cómo funciona</a></nav>
 <div id="principal">
 <section id="v-inicio"><div class="hero"><img src="portada.jpg" alt="Un medidor de consumo enchufado en una mesa de trabajo" width="1400" height="933"><div class="w"><h1>El laboratorio de la novela</h1><p>Las órdenes que escribe el protagonista funcionan. Aquí puedes escribirlas tú, con los mismos archivos, y sacar tus propias conclusiones.</p><a class="bot" id="sigue" href="#cap01">Empezar por el capítulo 1</a></div></div>
-<div class="w"><h2>Una práctica por capítulo</h2><p>Léete primero el capítulo: cada práctica cuenta cosas que pasan en él. No necesitas saber nada de ordenadores para empezar.</p><div id="lista"></div><p class="nota">Las demás prácticas llegarán más adelante. Las del final de la novela estarán aparte, para que nadie se lo encuentre por accidente.</p></div></section>
+<div class="w"><h2>Una práctica por capítulo</h2><p>Léete primero el capítulo: cada práctica cuenta cosas que pasan en él. No necesitas saber nada de ordenadores para empezar.</p><div id="lista" class="lista"></div><h2>El final de la novela</h2><p>Las prácticas de los capítulos 26 a 32 cuentan cómo termina todo. Están aparte, para que nadie se lo encuentre por accidente.</p><p><a class="bot2" href="#final">Ir a las prácticas del final</a></p></div></section>
 <section id="v-guia" class="w" hidden><h1>Cómo funciona</h1>
 <h2>No puedes romper nada</h2><p>La pantalla negra imita a una terminal de Linux y vive dentro de esta página. Solo conoce los archivos de la novela. No se conecta a ningún otro ordenador ni toca los tuyos.</p>
 <h2>Equivócate tranquilamente</h2><p>Si una orden está mal escrita, la pantalla te dirá qué no ha entendido. Puedes pedir pistas. La última te enseña la orden completa.</p>
@@ -15,6 +15,9 @@
 <h2>Si ya tienes experiencia</h2><p>Los archivos de cada capítulo son reales, y casi todos, texto corriente. Puedes <a href="archivos_practicas.zip" download>descargarlos todos juntos</a> y repetirlo todo en tu propio Linux con las herramientas completas.</p>
 <h2>Úsalo bien</h2><p>Lo que se aprende aquí sirve para entender y para protegerse. Usarlo en equipos o cuentas de otras personas sin su permiso es un delito, aunque solo sea por curiosidad.</p>
 <h2>Tus datos</h2><p>No hay registro ni cookies. Lo que llevas hecho se guarda solo en este navegador.</p></section>
+<section id="v-final" class="w" hidden><h1 id="tfin" tabindex="-1">El final de la novela</h1>
+<div id="aviso"><p>A partir de aquí se cuenta quién hizo qué, por qué lo hizo y cómo acaba. Si todavía no has terminado el capítulo 25, vuelve a la novela. Esto te esperará.</p><p class="op"><button id="abre" type="button">Ya he leído el capítulo 25</button><a class="bot2" href="#inicio">Volver a la portada</a></p></div>
+<div id="finales" hidden><p>Haz cada práctica al terminar su capítulo. Los archivos para tu propio Linux están en <a href="archivos_final.zip" download>este paquete aparte</a>.</p><div id="lista2" class="lista"></div></div></section>
 <section id="v-cap" class="w" hidden><div id="cab"><div><p id="cuando"></p><h1 id="tit"></h1><p id="intro"></p></div><img id="foto" alt="" width="1000" height="667"></div>
 <div id="taller"><ol id="pasos"></ol>
 <div id="term" role="region" aria-label="Terminal de prácticas"><div id="barra"><span id="dir"></span><button id="limpia" type="button">Limpiar</button></div><pre id="sal" role="log" aria-live="polite" tabindex="0"></pre>

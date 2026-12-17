@@ -12,7 +12,9 @@ Las órdenes se escriben en una terminal simulada dentro de la página. No se in
 
 Los archivos de cada capítulo están en `archivos_practicas.zip`. Descárgalo y descomprímelo. Entra en la carpeta del capítulo y sigue los mismos pasos. Las de los capítulos 5 y 7 usan también `archivos_practicas/m04`.
 
-Órdenes necesarias por ahora: `awk`, `base64`, `cat`, `cmp`, `comm`, `cut`, `date` (GNU), `diff`, `find`, `grep`, `head`, `ls`, `sed`, `sha256sum`, `sort`, `tail`, `uniq`, `wc`. En los capítulos 8, 10, 12, 13 y 16, además, `exiftool`, `tshark`, `jq` y `openssl`, que pueden instalarse aparte.
+Órdenes necesarias: `awk`, `base64`, `cat`, `cmp`, `comm`, `cut`, `date` (GNU), `diff`, `find`, `grep`, `head`, `join`, `ls`, `sed`, `sha256sum`, `sort`, `tail`, `uniq`, `wc`. En algunos capítulos hacen falta también `exiftool`, `tshark`, `jq`, `openssl`, `strings` (paquete `binutils`) y `gpg`, que pueden instalarse aparte.
+
+Los archivos de los capítulos 26 a 32 están en `archivos_final.zip`. **Cuentan el final de la novela.**
 
 ## Uso responsable
 
