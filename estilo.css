@@ -1,8 +1,8 @@
-@font-face{font-family:Texto;src:url(fuentes/texto-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Texto;src:url(fuentes/texto-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Texto;src:url(fuentes/texto-800.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:Mono;src:url(fuentes/mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Mono;src:url(fuentes/mono-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Texto;src:url(texto-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Texto;src:url(texto-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Texto;src:url(texto-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Mono;src:url(mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(mono-600.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17181a);--ink:light-dark(#16181d,#f1f1ee);--mut:light-dark(#565b66,#b3b6bd);--lin:light-dark(#d5d7dc,#3b3e45);--azul:light-dark(#1b4fa8,#8db4ff);--rojo:light-dark(#c01f2e,#ff8c8c);--paso:light-dark(#eef2fa,#22262e);--neg:#0c0d0f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}

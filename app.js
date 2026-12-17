@@ -8,7 +8,7 @@ const nuevo=()=>({n:0,c:[],pi:0});
 const el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e};
 const guarda=()=>{if(id)G[id]=E;try{localStorage.setItem(LL,JSON.stringify(G))}catch{}window.claude?.hot?.snapshot?.(()=>G)};
 function portada(){const L=$('#lista');L.replaceChildren();let sig=null;
- for(const[k,n,t,d,tot]of LISTA){const e=G[k]?.n|0,a=el('a');a.href='#'+k;const im=el('img');im.src=`fotos/${k}.jpg`;im.alt='';im.width=1000;im.height=667;im.loading='lazy';a.append(im,el('h3','',`${n}. ${t}`),el('span','',d),el('br'),el('span',e>=tot?'si':'',e>=tot?'Hecha':e?`Vas por el paso ${e+1} de ${tot}`:`${tot} pasos`));L.append(a);if(!sig&&e<tot)sig=[k,n,e]}
+ for(const[k,n,t,d,tot]of LISTA){const e=G[k]?.n|0,a=el('a');a.href='#'+k;const im=el('img');im.src=`${k}.jpg`;im.alt='';im.width=1000;im.height=667;im.loading='lazy';a.append(im,el('h3','',`${n}. ${t}`),el('span','',d),el('br'),el('span',e>=tot?'si':'',e>=tot?'Hecha':e?`Vas por el paso ${e+1} de ${tot}`:`${tot} pasos`));L.append(a);if(!sig&&e<tot)sig=[k,n,e]}
  const b=$('#sigue');b.href='#'+(sig?sig[0]:'cap01');b.textContent=!sig?'Repasar desde el capítulo 1':sig[2]||sig[1]>1?`Seguir por el capítulo ${sig[1]}`:'Empezar por el capítulo 1'}
 function pinta(foco){const ol=$('#pasos'),P=C.pasos;ol.replaceChildren();
  P.forEach((s,i)=>{const li=el('li',i===E.n?'act':'');li.append(el('h2','',s.t));if(i<E.n)li.append(el('p','hecho',s.ok));
@@ -30,11 +30,11 @@ $('#f').onsubmit=e=>{e.preventDefault();const s=linea.value.trim();linea.value='
 $('#limpia').onclick=()=>{sal.replaceChildren();linea.focus()};
 linea.onkeydown=e=>{const n=E.c.length;if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();h=Math.max(0,Math.min(n,(h??n)+(e.key==='ArrowUp'?-1:1)));linea.value=E.c[h]??''}
  else if(e.key==='Tab'&&!e.shiftKey&&linea.value){const a=linea.value.split(' '),u=a.at(-1),m=u?(a.length>1?T.lista(u):T.ordenes).filter(x=>x.startsWith(u)):[];if(m.length){let c=m[0];for(const x of m)while(!x.startsWith(c))c=c.slice(0,-1);if(c.length>u.length){e.preventDefault();a[a.length-1]=c;linea.value=a.join(' ')}}}};
-const carga=k=>CAP[k]?Promise.resolve():new Promise((ok,no)=>{const s=el('script');s.src=`datos/${k}.js`;s.onload=ok;s.onerror=no;document.head.append(s)});
+const carga=k=>CAP[k]?Promise.resolve():new Promise((ok,no)=>{const s=el('script');s.src=`${k}.js`;s.onload=ok;s.onerror=no;document.head.append(s)});
 async function ve(){const a=location.hash.slice(1),x=LISTA.find(l=>l[0]===a);const v=x?'cap':a==='guia'?'guia':'inicio';if(a==='principal')return;
  for(const n of['inicio','guia','cap'])$('#v-'+n).hidden=n!==v;
  if(!x){id=C=null;if(v==='inicio')portada();scrollTo(0,0);return}
- $('#tit').textContent=x[2];$('#cuando').textContent='';$('#intro').textContent='Cargando la práctica…';$('#pasos').replaceChildren();$('#foto').src=`fotos/${a}.jpg`;scrollTo(0,0);
+ $('#tit').textContent=x[2];$('#cuando').textContent='';$('#intro').textContent='Cargando la práctica…';$('#pasos').replaceChildren();$('#foto').src=`${a}.jpg`;scrollTo(0,0);
  try{await carga(a)}catch{$('#intro').textContent='No se ha podido cargar esta práctica. Comprueba la conexión y vuelve a abrir la página.';return}
  if(location.hash.slice(1)!==a)return;id=a;C=CAP[a];const g=G[a];E=g&&Array.isArray(g.c)?g:nuevo();$('#tit').textContent=C.titulo;$('#cuando').textContent=C.cuando;$('#intro').textContent=C.intro;arranca()}
 addEventListener('hashchange',ve);
